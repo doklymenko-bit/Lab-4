@@ -1,0 +1,155 @@
+#include <iostream>
+#include <cmath>
+#include <iomanip>
+#include <sstream>
+#include <string>
+using namespace std;
+
+// Введення числа та перевірка його типу і діапазону.
+template <typename T>
+bool readNumber(T &value, T low, T high);
+// Proc9: додавання цифри зліва до числа.
+void AddLeftDigit(int D, int &K);
+// Proc24: відстань між двома точками у просторі.
+void Distance3D(double x1, double y1, double z1,
+                double x2, double y2, double z2, double &d);
+// Введення і перевірка двозначного числа.
+bool inputInteger7(int &n);
+// Обчислення суми та добутку цифр числа.
+void calculateInteger7(int n, int &sum, int &product);
+// Виведення результатів Integer7.
+void outputInteger7(int sum, int product);
+// Введення координат і обчислення відстані для однієї пари.
+bool distancePair(int number);
+// Процедури виконання трьох завдань.
+void taskProc9();
+void taskProc24();
+void taskInteger7();
+
+int main()
+{
+    int choice;
+    cout << "Лабораторна робота 4. Давид Клименко" << endl;
+    cout << "1 - Proc9: додавання цифри зліва\n"
+         << "2 - Proc24: відстань між точками\n"
+         << "3 - Integer7: сума і добуток цифр\n"
+         << "Ваш вибір: ";
+    if (!readNumber(choice, 1, 3)) {
+        cout << "Помилка: оберіть 1, 2 або 3." << endl;
+        return 0;
+    }
+    // Вибір завдання за допомогою інструкції switch.
+    switch (choice) {
+        case 1: taskProc9(); break;
+        case 2: taskProc24(); break;
+        case 3: taskInteger7(); break;
+    }
+    return 0;
+}
+
+template <typename T>
+bool readNumber(T &value, T low, T high)
+{
+    string token;
+    if (!(cin >> token)) return false;
+    istringstream input(token);
+    // Відхиляємо зайві символи, наприклад 12abc або 2.5 для int.
+    return (input >> value) && input.eof()
+           && value >= low && value <= high;
+}
+
+void AddLeftDigit(int D, int &K)
+{
+    // Визначаємо десятковий множник без циклів.
+    int p;
+    if (K < 10) p = 10;
+    else if (K < 100) p = 100;
+    else if (K < 1000) p = 1000;
+    else p = 10000;
+    // K може мати 4 цифри перед другим викликом.
+    K = D * p + K;
+}
+
+void taskProc9()
+{
+    int K, D1, D2;
+    cout << "Введіть K (1..999), D1 і D2 (1..9): ";
+    if (!readNumber(K, 1, 999) || !readNumber(D1, 1, 9)
+        || !readNumber(D2, 1, 9)) {
+        cout << "Помилка введення." << endl;
+        return;
+    }
+    AddLeftDigit(D1, K);
+    cout << "Після додавання D1: " << K << endl;
+    AddLeftDigit(D2, K);
+    cout << "Після додавання D2: " << K << endl;
+}
+
+void Distance3D(double x1, double y1, double z1,
+                double x2, double y2, double z2, double &d)
+{
+    // Формула відстані між двома точками у просторі.
+    double dx = x2 - x1, dy = y2 - y1, dz = z2 - z1;
+    d = sqrt(dx * dx + dy * dy + dz * dz);
+}
+
+bool distancePair(int number)
+{
+    double x1, y1, z1, x2, y2, z2, d;
+    cout << "Пара " << number
+         << ": введіть x1 y1 z1 x2 y2 z2 (-100..100): ";
+    if (!readNumber(x1, -100.0, 100.0)
+        || !readNumber(y1, -100.0, 100.0)
+        || !readNumber(z1, -100.0, 100.0)
+        || !readNumber(x2, -100.0, 100.0)
+        || !readNumber(y2, -100.0, 100.0)
+        || !readNumber(z2, -100.0, 100.0)) {
+        cout << "Помилка введення координат." << endl;
+        return false;
+    }
+    Distance3D(x1, y1, z1, x2, y2, z2, d);
+    cout << "Відстань " << number << " = "
+         << fixed << setprecision(4) << d << endl;
+    return true;
+}
+
+void taskProc24()
+{
+    // Три окремі виклики без використання циклів.
+    if (!distancePair(1)) return;
+    if (!distancePair(2)) return;
+    distancePair(3);
+}
+
+bool inputInteger7(int &n)
+{
+    cout << "Введіть двозначне число: ";
+    // Допускаємо додатні та від'ємні двозначні числа.
+    return readNumber(n, -99, 99) && (n <= -10 || n >= 10);
+}
+
+void calculateInteger7(int n, int &sum, int &product)
+{
+    n = abs(n); // Цифри знаходимо за модулем числа.
+    int a = n / 10; // Десятки.
+    int b = n % 10; // Одиниці.
+    sum = a + b;
+    product = a * b;
+}
+
+void outputInteger7(int sum, int product)
+{
+    cout << "Сума цифр = " << sum << endl;
+    cout << "Добуток цифр = " << product << endl;
+}
+
+void taskInteger7()
+{
+    int n, sum, product;
+    if (!inputInteger7(n)) {
+        cout << "Помилка: потрібне двозначне ціле число." << endl;
+        return;
+    }
+    calculateInteger7(n, sum, product);
+    outputInteger7(sum, product);
+}
